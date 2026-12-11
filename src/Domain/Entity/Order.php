@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
-use App\Application\Order\CreateOrder\OrderItemDto;
+use App\Domain\Event\HasDomainEventsInterface;
 use App\Domain\Event\OrderPaidEvent;
 use DateTimeImmutable;
 use DomainException;
 
-class Order
+class Order implements HasDomainEventsInterface
 {
     private string $id;
     private string $userId;
