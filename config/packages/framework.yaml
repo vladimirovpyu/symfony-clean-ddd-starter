@@ -1,0 +1,20 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    # Enables session support. Remove it if you don't need it.
+    session:
+        handler_id: null
+        cookie_secure: auto
+        cookie_samesite: lax
+        storage_factory_id: session.storage.factory.native
+    #esi: true
+    #fragments: true
+    php_errors:
+        log: true
+    http_method_override: true
+    handle_all_throwables: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

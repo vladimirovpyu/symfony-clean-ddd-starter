@@ -1,0 +1,51 @@
+{
+    "name": "app/symfony-ddd-clean-architecture",
+    "type": "project",
+    "description": "Эталонный шаблон: Symfony 7.4 / PHP 8.3+ / DDD / CQRS / Clean Architecture. Демонстрация Rich Domain Model вместо анемичного CRUD.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "doctrine/doctrine-bundle": "^2.19",
+        "doctrine/doctrine-migrations-bundle": "^3.7",
+        "doctrine/orm": "^3.8",
+        "nelmio/api-doc-bundle": "^5.14",
+        "symfony/clock": "^7.4",
+        "symfony/console": "^7.4",
+        "symfony/doctrine-messenger": "^7.4",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/messenger": "^7.4",
+        "symfony/serializer": "^7.4",
+        "symfony/uid": "^7.4",
+        "symfony/validator": "^7.4",
+        "symfony/yaml": "^7.4",
+        "zircote/swagger-php": "^5.7"
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^4.7",
+        "phpunit/phpunit": "^12.5",
+        "symfony/browser-kit": "^7.4",
+        "symfony/twig-bundle": "^7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "deptrac": "deptrac analyse"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "symfony": {
+            "require": "^7.4"
+        }
+    }
+}

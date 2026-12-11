@@ -1,0 +1,22 @@
+framework:
+    messenger:
+        # Uncomment this (and the transport below) to use async Messenger
+        #failure_transport: failed
+
+        transports:
+            async: '%env(MESSENGER_TRANSPORT_DSN)%'
+
+        routing:
+            # Route your domain events to the async transport
+            'App\Shared\Domain\Event\DomainEventInterface': async
+
+        # default bus: command bus
+        default_bus: messenger.bus.commands
+        buses:
+            messenger.bus.commands:
+                # Middleware for doctrine transaction on commands
+                middleware:
+                    - doctrine_transaction
+            messenger.bus.queries: ~
+            messenger.bus.events:
+                default_middleware: allow_no_handlers

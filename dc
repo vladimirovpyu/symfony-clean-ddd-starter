@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+COMPOSE=docker-compose
+if ! command -v $COMPOSE &>/dev/null; then COMPOSE="docker compose"; fi
+
+exec $COMPOSE "$@"

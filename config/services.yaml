@@ -1,0 +1,22 @@
+parameters:
+    locale: 'ru'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $commandBus: '@messenger.bus.commands'
+            $queryBus: '@messenger.bus.queries'
+            $eventBus: '@messenger.bus.events'
+
+    App\:
+        resource: '../src/'
+        exclude:
+        - '../src/Kernel.php'
+        - '../src/Domain/Entity/'
+        - '../src/Domain/Event/'
+        - '../src/Domain/Exception/'
+        - '../src/Application/**/*Command.php'
+        - '../src/Application/**/*Query.php'
+        - '../src/UserInterface/Swagger/'

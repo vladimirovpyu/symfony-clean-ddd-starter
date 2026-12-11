@@ -1,0 +1,13 @@
+framework:
+    router:
+        utf8: true
+
+# Import module routes
+orders_api:
+    resource: '../../src/UserInterface/Controller/'
+    type: attribute
+    prefix: /api
+
+kernel:
+    resource: '../../src/Kernel.php'
+    type: attribute

@@ -1,0 +1,12 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: 'Modular Monolith — DDD / CQRS Demo'
+            description: 'Эталонный шаблон модульного монолита на PHP 8.3+ / Symfony 7 с Domain-Driven Design, CQRS, Doctrine XML маппингом и асинхронными событиями.'
+            version: '1.0.0'
+    areas:
+        path_patterns:
+            - ^/api/
+    html_config:
+        assets_mode: '%env(bool:ASSETS_MODE_OFFLINE)%'
+        # Если нужно встроить SwaggerUI локально, установите ASSETS_MODE_OFFLINE=1
