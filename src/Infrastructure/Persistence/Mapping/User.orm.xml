@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org"
+                  xmlns:xsi="http://w3.org"
+                  xsi:schemaLocation="http://doctrine-project.org
+                                      https://doctrine-project.org">
+
+
+    <id name="id" type="string" length="36" column="id"/>
+    <field name="email" type="string" length="180" column="email" unique="true"/>
+    <field name="name" type="string" length="255" column="name"/>
+    <field name="isBlocked" type="boolean" column="is_blocked"/>
+    <field name="createdAt" type="datetime_immutable" column="created_at"/>
+
+
+</doctrine-mapping>

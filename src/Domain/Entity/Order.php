@@ -41,7 +41,7 @@ class Order
     }
 
     /**
-     * @param list<OrderItemDto> $items
+     * @param list<OrderItem> $items
      */
     public static function create(string $id, string $userId, array $items): self
     {
@@ -53,24 +53,18 @@ class Order
         $totalAmount = 0;
 
         foreach ($items as $item) {
-            if ($item->quantity <= 0) {
-                throw new DomainException('Количество товара должно быть больше нуля.');
-            }
-            if ($item->priceInCents < 0) {
-                throw new DomainException('Цена товара не может быть отрицательной.');
-            }
-
             $normalizedItems[] = [
                 'productId' => $item->productId,
                 'quantity' => $item->quantity,
                 'priceInCents' => $item->priceInCents,
             ];
 
-            $totalAmount += $item->quantity * $item->priceInCents;
+            $totalAmount += $item->getTotalInCents();
         }
 
         return new self($id, $userId, $normalizedItems, $totalAmount);
     }
+
 
     public function pay(): void
     {

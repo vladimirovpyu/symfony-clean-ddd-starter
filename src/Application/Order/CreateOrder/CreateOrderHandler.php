@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Order\CreateOrder;
 
 use App\Domain\Entity\Order;
+use App\Domain\Entity\OrderItem;
 use App\Domain\Repository\OrderRepositoryInterface;
 use App\Domain\Repository\UserRepositoryInterface;
 use DomainException;
@@ -35,10 +36,19 @@ final readonly class CreateOrderHandler
         // 2. Генерируем ID и создаём богатую сущность заказа (вся логика состава и суммы внутри Order)
         $orderId = Uuid::v7()->toRfc4122();
 
+        $domainItems = array_map(
+            static fn(OrderItemDto $item): OrderItem => new OrderItem(
+                productId: $item->productId,
+                quantity: $item->quantity,
+                priceInCents: $item->priceInCents,
+            ),
+            $command->items,
+        );
+
         $order = Order::create(
             id: $orderId,
             userId: $user->getId(),
-            items: $command->items,
+            items: $domainItems,
         );
 
         // 3. Сохраняем заказ (репозиторий вызывает persist + flush)

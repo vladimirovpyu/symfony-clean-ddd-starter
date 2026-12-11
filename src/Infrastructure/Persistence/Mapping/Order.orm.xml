@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org"
+                  xmlns:xsi="http://w3.org"
+                  xsi:schemaLocation="http://doctrine-project.org
+                                      https://doctrine-project.org">
+
+
+    <id name="id" type="string" length="36" column="id"/>
+
+    <field name="userId" type="string" length="36" column="user_id"/>
+    <field name="status" type="string" length="32" column="status" enum-type="App\Domain\Entity\OrderStatus"/>
+    <field name="totalAmountInCents" type="integer" column="total_amount_in_cents"/>
+    <field name="items" type="json" column="items"/>
+    <field name="createdAt" type="datetime_immutable" column="created_at"/>
+    <field name="paidAt" type="datetime_immutable" column="paid_at" nullable="true"/>
+
+
+</doctrine-mapping>
